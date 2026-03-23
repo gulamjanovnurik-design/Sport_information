@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Домашнее задание по информатике</title>
+
+<style>
+body { font-family: Arial; text-align: center; background: #111; color: white; }
+.page { display: none; }
+.active { display: block; }
+
+button {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 10px;
+    background: orange;
+    border: none;
+    font-size: 16px;
+}
+
+img { width: 200px; border-radius: 10px; margin-top: 10px; }
+
+#description {
+    margin: 15px;
+    padding: 10px;
+    background: #222;
+    border-radius: 10px;
+    max-width: 90%;
+}
+
+.timer { color: red; font-size: 20px; }
+</style>
+</head>
+
+<body>
+
+<h1>📚 Домашнее задание по информатике</h1>
+
+<!-- 1 -->
+<div id="page1" class="page active">
+    <h2>Сайт про спорт</h2>
+    <button onclick="showPage(2)">Далее</button>
+</div>
+
+<!-- 2 -->
+<div id="page2" class="page">
+    <h2>Выбери спорт</h2>
+
+    <button onclick="showSport('basket')">🏀</button>
+    <button onclick="showSport('football')">⚽</button>
+    <button onclick="showSport('handball')">🤾</button>
+    <button onclick="showSport('boxing')">🥊</button>
+    <button onclick="showSport('tennis')">🎾</button>
+
+    <div id="image"></div>
+    <div id="description"></div>
+
+    <button onclick="startGame()">Начать викторину</button>
+</div>
+
+<!-- 3 -->
+<div id="page3" class="page">
+    <h2>Викторина</h2>
+
+    <p class="timer">⏱ <span id="time">15</span></p>
+
+    <p id="question"></p>
+    <div id="answers"></div>
+
+    <p>Очки: <span id="score">0</span></p>
+</div>
+
+<script>
+
+/* страницы */
+function showPage(n) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+}
+
+/* спорт с большим описанием */
+function showSport(s) {
+
+    let text = "";
+    let img = "";
+
+    if (s === "football") {
+        text = "Футбол\n\nСовременный футбол зародился в Англии. Официальной датой создания считается 1863 год, когда была основана Футбольная ассоциация Англии и установлены первые единые правила, отделившие футбол от регби. Однако игры с мячом ногами существовали во многих культурах за сотни лет до этого.";
+        img = "https://static.mk.ru/upload/entities/2020/02/04/18/articles/facebookPicture/67/23/34/87/02d02d0bec0bfa7a4ce3c29860f31cc6.jpg";
+    }
+
+    if (s === "boxing") {
+        text = "Бокс\n\nОдин из древнейших видов спорта. Кулачные бои были частью античных Олимпийских игр еще в 688 году до н. э. Современный бокс в перчатках начал формироваться в 1867 году, когда были опубликованы «Правила маркиза Куинсберри», которые ввели обязательное использование перчаток и ограничение длительности раундов.";
+        img = "https://static.insales-cdn.com/files/1/4060/39440348/original/6caceee0ba9cd3aacbcdab70faa93cfc.jpg?1743670106";
+    }
+    
+    if (s === "handball") {
+        text = "Гандбол\n\nГандбол (ручной мяч) в его современном виде появился на рубеже XIX и XX веков в Дании. Считается, что основы игры заложил датский учитель физкультуры Хольгер Нильсен в 1898 году. Изначально в него играли на открытых площадках командами по 11 человек, а формат «7 на 7» в зале стал популярен позднее.";
+        img = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Feldhandballspiel_THW_Kiel_gegen_Flensburger_Turnerbund_im_Endspiel_um_die_Schleswig-Holsteinische_Meisterschaft%2C_12-12_%28Kiel_78.425%29.jpg/500px-Feldhandballspiel_THW_Kiel_gegen_Flensburger_Turnerbund_im_Endspiel_um_die_Schleswig-Holsteinische_Meisterschaft%2C_12-12_%28Kiel_78.425%29.jpg";
+    }
+
+    if (s === "tennis") {
+        text = "Теннис\n\nПредшественником тенниса была французская игра jeu de paume (игра ладонью), возникшая в XII веке. Игроки отбивали мяч рукой. Ракетки начали использовать только в XVI веке. Современный теннис был официально запатентован в 1873 году.";
+        img = "https://upload.wikimedia.org/wikipedia/commons/3/3e/Tennis_Racket_and_Balls.jpg";
+    }
+
+    if (s === "basket") {
+        text = "Баскетбол\n\nБаскетбол — один из немногих видов спорта с точно известным автором. Его придумал Джеймс Нейсмит в 1891 году в США. Он повесил корзины и предложил студентам забрасывать туда мяч.";
+        img = "https://static.champion.com.ua/champion/images/doc/d/4/185921/d4bfef869d94e1bdb3b27ab5b6fd9d06.jpeg?w=760&q=90";
+    }
+
+    document.getElementById("description").innerText = text;
+    document.getElementById("image").innerHTML = `<img src="${img}">`;
+}
+
+/* викторина */
+let questions = [
+{q:"В каком году появился современный футбол?", a:["1800","1863","2000"], c:1},
+{q:"Чем дерутся в боксе?", a:["Ногами","Кулаками","Головой"], c:1},
+{q:"Кто придумал баскетбол?", a:["Нейсмит","Тайсон","Роналду"], c:0},
+{q:"Где появился гандбол?", a:["Германия","Дания","Франция"], c:1},
+{q:"В каком веке появился теннис?", a:["XII","XX","XXI"], c:0}
+];
+
+let i = 0;
+let score = 0;
+let time = 15;
+let timer;
+
+function startGame() {
+    showPage(3);
+    i = 0;
+    score = 0;
+    loadQ();
+}
+
+function loadQ() {
+    clearInterval(timer);
+    time = 15;
+    document.getElementById("time").innerText = time;
+
+    timer = setInterval(() => {
+        time--;
+        document.getElementById("time").innerText = time;
+        if (time <= 0) nextQ();
+    }, 1000);
+
+    let q = questions[i];
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+    q.a.forEach((ans, index) => {
+        html += `<button onclick="answer(${index})">${ans}</button>`;
+    });
+
+    document.getElementById("answers").innerHTML = html;
+}
+
+function answer(index) {
+    if (index === questions[i].c) {
+        score++;
+        document.getElementById("score").innerText = score;
+    }
+    nextQ();
+}
+
+function nextQ() {
+    i++;
+    if (i >= questions.length) {
+        clearInterval(timer);
+        alert("Ты набрал: " + score);
+        showPage(1);
+        return;
+    }
+    loadQ();
+}
+
+</script>
+
+</body>
+</html>
